@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — OurShop</title>
+  <meta name="description" content="Privacy Policy for the OurShop Android application (com.ourshop.app).">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        OurShop
+        <span class="brand-badge">com.ourshop.app</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="privacy-policy.html" aria-current="page">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="doc-card">
+      <h1>Privacy Policy</h1>
+      <p class="lead">
+        This Privacy Policy describes how <strong>OurShop</strong> (&ldquo;<strong>the App</strong>&rdquo;,
+        Android package ID <code>com.ourshop.app</code>), developed and operated by <strong>Om Vanara</strong>
+        in India (&ldquo;<strong>we</strong>&rdquo;, &ldquo;<strong>us</strong>&rdquo;, or &ldquo;<strong>our</strong>&rdquo;),
+        handles device permissions and data.
+      </p>
+      <div class="meta-row">
+        <span><strong>Effective Date:</strong> December 26, 2026</span>
+        <span><strong>Last Updated:</strong> December 26, 2026</span>
+        <span><strong>Contact:</strong> <a href="mailto:om114vanara@gmail.com">om114vanara@gmail.com</a></span>
+      </div>
+
+      <div class="callout callout-success">
+        <strong>Summary:</strong> OurShop works offline on your device. We do not collect personal
+        information, require user accounts, serve ads, run third-party analytics, or operate
+        backend servers that receive your camera feed or bill items.
+      </div>
+
+      <nav class="toc" aria-label="Table of contents">
+        <p class="toc-title">Contents</p>
+        <ol>
+          <li><a href="#no-collection">Information We Do Not Collect</a></li>
+          <li><a href="#permissions">Device Permissions &amp; Camera Use</a></li>
+          <li><a href="#local-storage">On-Device Storage</a></li>
+          <li><a href="#third-party">Third-Party Libraries &amp; Play Services</a></li>
+          <li><a href="#data-deletion">Data Retention &amp; Deletion</a></li>
+          <li><a href="#children">Children&rsquo;s Privacy</a></li>
+          <li><a href="#changes">Changes to This Policy</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ol>
+      </nav>
+
+      <section id="no-collection">
+        <h2>1. Information We Do Not Collect</h2>
+        <p>
+          OurShop is designed as an offline retail utility. We do <strong>not</strong> ask for or
+          collect personally identifiable information such as your name, phone number, email
+          address, physical address, government ID, payment card details, or precise location.
+        </p>
+        <ul>
+          <li><strong>No accounts or login:</strong> All features are available immediately without registration.</li>
+          <li><strong>No developer servers:</strong> Draft bill items and prices stay solely on your Android device.</li>
+          <li><strong>No ads or behavioral tracking:</strong> The App includes no advertising SDKs or third-party analytics trackers.</li>
+        </ul>
+      </section>
+
+      <section id="permissions">
+        <h2>2. Device Permissions &amp; Camera Use</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Permission</th>
+                <th>Purpose &amp; Data Handling</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>android.permission.CAMERA</code></td>
+                <td>
+                  Requested at runtime solely to scan numeric Code-128 price barcodes through the
+                  live camera preview. Camera frames are analyzed in real time in temporary device
+                  memory to detect a barcode string and are <strong>never</strong> recorded,
+                  captured as photos, saved to storage, or transmitted off your device. If you
+                  deny camera permission or close the scanner, you can still enter prices manually.
+                </td>
+              </tr>
+              <tr>
+                <td><code>android.permission.VIBRATE</code></td>
+                <td>
+                  Used strictly to trigger a brief haptic vibration when a valid price barcode is
+                  recognized. No personal or usage data is generated or shared.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="local-storage">
+        <h2>3. On-Device Storage</h2>
+        <p>
+          To prevent accidental loss of an active bill if you switch apps or close OurShop, the
+          App saves your active draft bill locally inside Android&rsquo;s private sandboxed
+          application storage using AsyncStorage (key <code>@ourshop/draft_bill</code>).
+        </p>
+        <p>
+          This local file stores only positive numeric prices and quantities you scanned or added
+          manually. Android isolates this storage to OurShop alone (<code>allowBackup="false"</code>)
+          and clears it automatically when you reset the bill or uninstall the App.
+        </p>
+      </section>
+
+      <section id="third-party">
+        <h2>4. Third-Party Libraries &amp; Google Play Services</h2>
+        <p>
+          OurShop uses <code>react-native-camera-kit</code> with Google&rsquo;s bundled ML Kit
+          barcode scanning library (<code>com.google.mlkit:barcode-scanning</code>) to decode
+          Code-128 barcodes directly on your device.
+        </p>
+        <p>
+          Because the App is built with standard AndroidX and Google Play Services components, the
+          compiled release package inherits standard library manifest declarations (such as
+          <code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, and legacy Android storage
+          declarations merged from third-party libraries). However, OurShop&rsquo;s own application
+          code makes <strong>zero</strong> network requests, does not read or access your device
+          photos or shared storage files, and does not send billing or camera data anywhere.
+        </p>
+        <p>
+          When you install or run the App via Google Play, Google Play Store and Google Play
+          Services may independently handle standard device-level app delivery, security, and
+          system diagnostics under
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google&rsquo;s Privacy Policy</a>.
+        </p>
+      </section>
+
+      <section id="data-deletion">
+        <h2>5. Data Retention &amp; Deletion</h2>
+        <p>
+          Because we do not collect personal data or store user data on remote servers, there is
+          no cloud account or remote profile to delete. You have complete control over your local
+          draft bill data at any time:
+        </p>
+        <ul>
+          <li><strong>Clear the current bill:</strong> Tap <strong>New Bill</strong> and confirm <strong>Clear Bill</strong> inside the App.</li>
+          <li><strong>Remove individual items:</strong> Swipe left on any item row and tap <strong>Delete</strong>.</li>
+          <li><strong>Delete all local app data permanently:</strong> Open Android <strong>Settings &rarr; Apps &rarr; OurShop &rarr; Storage &rarr; Clear storage</strong>, or uninstall the App.</li>
+        </ul>
+      </section>
+
+      <section id="children">
+        <h2>6. Children&rsquo;s Privacy</h2>
+        <p>
+          OurShop is a retail and store counter billing utility not directed at children under 13
+          (or under the applicable age of consent under India&rsquo;s Digital Personal Data Protection
+          Act, 2023). Because we do not collect personal data from any user, we do not knowingly
+          collect personal data from children.
+        </p>
+      </section>
+
+      <section id="changes">
+        <h2>7. Changes to This Policy</h2>
+        <p>
+          If OurShop adds new features or permissions in a future version, we will update this
+          Privacy Policy and revise the &ldquo;Last Updated&rdquo; date above before releasing the update.
+        </p>
+      </section>
+
+      <section id="contact">
+        <h2>8. Contact Us</h2>
+        <p>
+          If you have any questions about this Privacy Policy or how OurShop handles device data,
+          please contact:
+        </p>
+        <ul>
+          <li><strong>Developer:</strong> Om Vanara (India)</li>
+          <li><strong>Email:</strong> <a href="mailto:om114vanara@gmail.com">om114vanara@gmail.com</a></li>
+          <li><strong>Support Page:</strong> <a href="support.html">Support &amp; FAQ</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>OurShop (<code>com.ourshop.app</code>) &middot; Developer: Om Vanara</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="support.html">Support</a>
+        <a href="mailto:om114vanara@gmail.com">om114vanara@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
