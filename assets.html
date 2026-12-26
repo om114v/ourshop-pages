@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Play Store Asset Studio — OurShop</title>
+  <meta name="description" content="Exact-resolution Google Play Store graphic assets for OurShop (com.ourshop.app).">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .studio-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .studio-header {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .studio-header h1 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+      line-height: 1.25;
+    }
+
+    .studio-header p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      max-width: 680px;
+    }
+
+    .studio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .asset-section {
+      margin-bottom: 30px;
+    }
+
+    .asset-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .asset-bar {
+      background-color: var(--surface-muted);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .asset-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+    }
+
+    .asset-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .dim-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #1d4ed8;
+      background-color: #dbeafe;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .asset-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-sm {
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-dl {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-dl:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-view {
+      background-color: #ffffff;
+      color: var(--text);
+      border-color: #cbd5e1;
+    }
+
+    .btn-view:hover {
+      background-color: #f1f5f9;
+    }
+
+    .canvas-stage {
+      padding: 20px;
+      background: #e2e8f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: auto;
+    }
+
+    .canvas-stage canvas {
+      display: block;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+      background: #0f172a;
+    }
+
+    .fit-mode .canvas-stage canvas.canvas-feature {
+      width: 100%;
+      max-width: 1024px;
+      height: auto;
+    }
+
+    .fit-mode .canvas-stage canvas.canvas-icon {
+      width: 256px;
+      height: 256px;
+    }
+
+    .fit-mode .canvas-stage canvas.canvas-phone {
+      width: 100%;
+      max-width: 270px;
+      height: auto;
+    }
+
+    .actual-mode .canvas-stage canvas {
+      width: auto;
+      max-width: none;
+      height: auto;
+    }
+
+    .phones-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .actual-mode .phones-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.92);
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: auto;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-top {
+      position: fixed;
+      top: 14px;
+      right: 18px;
+      display: flex;
+      gap: 10px;
+      z-index: 101;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 92vh;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox.raw-scale img {
+      max-width: none;
+      max-height: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        OurShop
+        <span class="brand-badge">com.ourshop.app</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="studioRoot" class="studio-container fit-mode">
+    <section class="studio-header">
+      <div>
+        <span class="hero-eyebrow">Play Console Graphics Kit</span>
+        <h1>OurShop Play Store Assets</h1>
+        <p>
+          Every graphic below renders at Google Play Console&rsquo;s exact pixel resolution. Click
+          <strong>Download PNG</strong> for lossless upload-ready files, or use
+          <strong>Full View</strong> / <strong>Actual Size (1:1)</strong> to capture clean screenshots.
+        </p>
+      </div>
+      <div class="studio-controls">
+        <button type="button" id="toggleScaleBtn" class="btn btn-secondary">
+          Switch to Actual Size (1:1)
+        </button>
+        <button type="button" id="downloadAllBtn" class="btn btn-primary">
+          Download All PNGs
+        </button>
+      </div>
+    </section>
+
+    <section class="asset-section">
+      <div class="asset-card">
+        <div class="asset-bar">
+          <div class="asset-meta">
+            <span class="asset-title">1. Feature Graphic (Mandatory Banner)</span>
+            <span class="dim-pill">1024 &times; 500 px &middot; PNG</span>
+          </div>
+          <div class="asset-actions">
+            <button type="button" class="btn-sm btn-view" data-preview="featureCanvas">Full View</button>
+            <button type="button" class="btn-sm btn-dl" data-download="featureCanvas" data-filename="ourshop-feature-graphic-1024x500.png">Download PNG</button>
+          </div>
+        </div>
+        <div class="canvas-stage">
+          <canvas id="featureCanvas" class="canvas-feature" width="1024" height="500"></canvas>
+        </div>
+      </div>
+
+      <div class="asset-card">
+        <div class="asset-bar">
+          <div class="asset-meta">
+            <span class="asset-title">2. App Icon (Play Store Hi-Res Icon)</span>
+            <span class="dim-pill">512 &times; 512 px &middot; PNG</span>
+          </div>
+          <div class="asset-actions">
+            <button type="button" class="btn-sm btn-view" data-preview="iconCanvas">Full View</button>
+            <button type="button" class="btn-sm btn-dl" data-download="iconCanvas" data-filename="ourshop-app-icon-512x512.png">Download PNG</button>
+          </div>
+        </div>
+        <div class="canvas-stage">
+          <canvas id="iconCanvas" class="canvas-icon" width="512" height="512"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="asset-section">
+      <h2 style="margin: 0 0 14px; font-size: 1.2rem;">3. Phone Screenshots (9:16 Portrait &middot; Upload 2 to 8)</h2>
+      <div class="phones-grid">
+        <div class="asset-card">
+          <div class="asset-bar">
+            <div class="asset-meta">
+              <span class="asset-title">Slide 1: Live Scan</span>
+              <span class="dim-pill">1080 &times; 1920 px</span>
+            </div>
+            <div class="asset-actions">
+              <button type="button" class="btn-sm btn-view" data-preview="phone1Canvas">Full View</button>
+              <button type="button" class="btn-sm btn-dl" data-download="phone1Canvas" data-filename="ourshop-phone-1-scanner-1080x1920.png">Download</button>
+            </div>
+          </div>
+          <div class="canvas-stage">
+            <canvas id="phone1Canvas" class="canvas-phone" width="1080" height="1920"></canvas>
+          </div>
+        </div>
+
+        <div class="asset-card">
+          <div class="asset-bar">
+            <div class="asset-meta">
+              <span class="asset-title">Slide 2: Qty Modal</span>
+              <span class="dim-pill">1080 &times; 1920 px</span>
+            </div>
+            <div class="asset-actions">
+              <button type="button" class="btn-sm btn-view" data-preview="phone2Canvas">Full View</button>
+              <button type="button" class="btn-sm btn-dl" data-download="phone2Canvas" data-filename="ourshop-phone-2-quantity-1080x1920.png">Download</button>
+            </div>
+          </div>
+          <div class="canvas-stage">
+            <canvas id="phone2Canvas" class="canvas-phone" width="1080" height="1920"></canvas>
+          </div>
+        </div>
+
+        <div class="asset-card">
+          <div class="asset-bar">
+            <div class="asset-meta">
+              <span class="asset-title">Slide 3: Swipe &amp; Undo</span>
+              <span class="dim-pill">1080 &times; 1920 px</span>
+            </div>
+            <div class="asset-actions">
+              <button type="button" class="btn-sm btn-view" data-preview="phone3Canvas">Full View</button>
+              <button type="button" class="btn-sm btn-dl" data-download="phone3Canvas" data-filename="ourshop-phone-3-swipe-undo-1080x1920.png">Download</button>
+            </div>
+          </div>
+          <div class="canvas-stage">
+            <canvas id="phone3Canvas" class="canvas-phone" width="1080" height="1920"></canvas>
+          </div>
+        </div>
+
+        <div class="asset-card">
+          <div class="asset-bar">
+            <div class="asset-meta">
+              <span class="asset-title">Slide 4: Full Bill</span>
+              <span class="dim-pill">1080 &times; 1920 px</span>
+            </div>
+            <div class="asset-actions">
+              <button type="button" class="btn-sm btn-view" data-preview="phone4Canvas">Full View</button>
+              <button type="button" class="btn-sm btn-dl" data-download="phone4Canvas" data-filename="ourshop-phone-4-fullbill-1080x1920.png">Download</button>
+            </div>
+          </div>
+          <div class="canvas-stage">
+            <canvas id="phone4Canvas" class="canvas-phone" width="1080" height="1920"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Asset preview">
+    <div class="lightbox-top">
+      <button type="button" id="lightboxRawBtn" class="btn-sm btn-view">Toggle 1:1 Pixels</button>
+      <button type="button" id="lightboxCloseBtn" class="btn-sm btn-dl">Close &times;</button>
+    </div>
+    <img id="lightboxImg" alt="Play Store asset preview">
+  </div>
+
+  <script>
+    (function () {
+      var FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+      var CODE128_BARS = [
+        2,1,1,2,1,4, 1,2,2,2,1,3, 1,1,2,3,2,2, 2,2,1,2,2,2, 1,2,1,3,2,2,
+        2,1,1,3,1,3, 1,1,2,2,2,3, 2,2,1,3,1,2, 1,3,2,1,1,3, 2,3,3,1,1,1,2
+      ];
+
+      function roundRectPath(ctx, x, y, w, h, r) {
+        var radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.lineTo(x + w - radius, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+        ctx.lineTo(x + w, y + h - radius);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+        ctx.lineTo(x + radius, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+        ctx.lineTo(x, y + radius);
+        ctx.quadraticCurveTo(x, y, x + radius, y);
+        ctx.closePath();
+      }
+
+      function fillRoundRect(ctx, x, y, w, h, r, fillStyle) {
+        roundRectPath(ctx, x, y, w, h, r);
+        ctx.fillStyle = fillStyle;
+        ctx.fill();
+      }
+
+      function strokeRoundRect(ctx, x, y, w, h, r, strokeStyle, lineWidth) {
+        roundRectPath(ctx, x, y, w, h, r);
+        ctx.strokeStyle = strokeStyle;
+        ctx.lineWidth = lineWidth || 2;
+        ctx.stroke();
+      }
+
+      function drawBarcode(ctx, x, y, width, height, barColor) {
+        var totalUnits = CODE128_BARS.reduce(function (sum, u) { return sum + u; }, 0);
+        var unitW = width / totalUnits;
+        var curX = x;
+        ctx.fillStyle = barColor;
+        for (var i = 0; i < CODE128_BARS.length; i++) {
+          var segW = CODE128_BARS[i] * unitW;
+          if (i % 2 === 0) {
+            ctx.fillRect(curX, y, Math.max(1, segW), height);
+          }
+          curX += segW;
+        }
+      }
+
+      function drawBadge(ctx, text, x, y, padX, height, bg, fg, fontSize, border) {
+        ctx.font = '700 ' + fontSize + 'px ' + FONT;
+        var w = ctx.measureText(text).width + padX * 2;
+        fillRoundRect(ctx, x, y, w, height, height / 2, bg);
+        if (border) {
+          strokeRoundRect(ctx, x, y, w, height, height / 2, border, 1.5);
+        }
+        ctx.fillStyle = fg;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, x + padX, y + height / 2 + 1);
+        return w;
+      }
+
+      function drawAppIcon() {
+        var c = document.getElementById('iconCanvas');
+        var ctx = c.getContext('2d');
+        var S = 512;
+
+        // Full-bleed dark slate background (Play Console applies adaptive rounded mask cleanly)
+        var bgGrad = ctx.createLinearGradient(0, 0, S, S);
+        bgGrad.addColorStop(0, '#0f172a');
+        bgGrad.addColorStop(1, '#1e293b');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, S, S);
+
+        // Subtle blue radial highlight
+        var glow = ctx.createRadialGradient(S * 0.5, S * 0.42, 20, S * 0.5, S * 0.42, 250);
+        glow.addColorStop(0, 'rgba(37, 99, 235, 0.34)');
+        glow.addColorStop(1, 'rgba(15, 23, 42, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, S, S);
+
+        // Inner white sticker / receipt card inside center safe zone
+        var cardX = 112;
+        var cardY = 104;
+        var cardW = 288;
+        var cardH = 304;
+        ctx.save();
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
+        ctx.shadowBlur = 24;
+        ctx.shadowOffsetY = 10;
+        fillRoundRect(ctx, cardX, cardY, cardW, cardH, 36, '#ffffff');
+        ctx.restore();
+
+        // Top blue brand bar on card
+        fillRoundRect(ctx, cardX + 24, cardY + 24, cardW - 48, 42, 14, '#eff6ff');
+        ctx.fillStyle = '#1d4ed8';
+        ctx.font = '800 22px ' + FONT;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('OURSHOP', S / 2, cardY + 46);
+
+        // Crisp Code-128 bars in center
+        drawBarcode(ctx, cardX + 38, cardY + 90, cardW - 76, 94, '#0f172a');
+
+        // Scan laser line across barcode
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(cardX + 22, cardY + 135, cardW - 44, 5);
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
+        ctx.fillRect(cardX + 22, cardY + 128, cardW - 44, 19);
+
+        // Bottom green price pill
+        fillRoundRect(ctx, cardX + 40, cardY + 210, cardW - 80, 62, 18, '#0f172a');
+        ctx.fillStyle = '#4ade80';
+        ctx.font = '800 34px ' + FONT;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('₹ BILL', S / 2, cardY + 242);
+
+        // Corner reticle brackets outside card inside safe area
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 10;
+        ctx.lineCap = 'round';
+        var bx1 = 84, by1 = 76, bx2 = 428, by2 = 436, bl = 34;
+        ctx.beginPath();
+        ctx.moveTo(bx1, by1 + bl); ctx.lineTo(bx1, by1); ctx.lineTo(bx1 + bl, by1);
+        ctx.moveTo(bx2 - bl, by1); ctx.lineTo(bx2, by1); ctx.lineTo(bx2, by1 + bl);
+        ctx.moveTo(bx1, by2 - bl); ctx.lineTo(bx1, by2); ctx.lineTo(bx1 + bl, by2);
+        ctx.moveTo(bx2 - bl, by2); ctx.lineTo(bx2, by2); ctx.lineTo(bx2, by2 - bl);
+        ctx.stroke();
+      }
+
+      // Reusable authentic UI screen painter inside arbitrary rect (px, py, pw, ph)
+      function drawAppUI(ctx, px, py, pw, ph, variant) {
+        var s = pw / 380; // base logical width 380px
+        ctx.save();
+        roundRectPath(ctx, px, py, pw, ph, 26 * s);
+        ctx.clip();
+
+        // App root slate background
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(px, py, pw, ph);
+
+        var topInset = 24 * s;
+        // Status bar time & icons
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '700 ' + (12 * s) + 'px ' + FONT;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('18:45', px + 18 * s, py + 13 * s);
+        ctx.textAlign = 'right';
+        ctx.fillText('100%', px + pw - 18 * s, py + 13 * s);
+
+        var yCursor = py + topInset;
+        var cameraOpen = variant !== 'fullscreen';
+
+        if (cameraOpen) {
+          var camH = 228 * s;
+          // Dark camera backdrop with subtle counter gradient
+          var camGrad = ctx.createLinearGradient(px, yCursor, px + pw, yCursor + camH);
+          camGrad.addColorStop(0, '#111827');
+          camGrad.addColorStop(0.5, '#1e293b');
+          camGrad.addColorStop(1, '#0f172a');
+          ctx.fillStyle = camGrad;
+          ctx.fillRect(px, yCursor, pw, camH);
+
+          // Printed sticker inside camera preview
+          var stkW = 190 * s;
+          var stkH = 114 * s;
+          var stkX = px + (pw - stkW) / 2;
+          var stkY = yCursor + 66 * s;
+          fillRoundRect(ctx, stkX, stkY, stkW, stkH, 8 * s, '#ffffff');
+          ctx.fillStyle = '#0f172a';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = '800 ' + (11 * s) + 'px ' + FONT;
+          ctx.fillText('OURSHOP', stkX + stkW / 2, stkY + 15 * s);
+          ctx.fillStyle = '#475569';
+          ctx.font = '600 ' + (9.5 * s) + 'px ' + FONT;
+          ctx.fillText('Cotton Kurta - Blue M', stkX + stkW / 2, stkY + 30 * s);
+          drawBarcode(ctx, stkX + 22 * s, stkY + 42 * s, stkW - 44 * s, 46 * s, '#0f172a');
+          ctx.fillStyle = '#334155';
+          ctx.font = '600 ' + (9 * s) + 'px ' + FONT;
+          ctx.fillText('4501226', stkX + stkW / 2, stkY + 99 * s);
+
+          // Scan reticle
+          var retW = pw * 0.74;
+          var retH = 82 * s;
+          var retX = px + (pw - retW) / 2;
+          var retY = yCursor + (camH - retH) / 2 + 12 * s;
+          var isPaused = variant === 'modal';
+          fillRoundRect(ctx, retX, retY, retW, retH, 10 * s, 'rgba(56, 189, 248, 0.08)');
+          strokeRoundRect(
+            ctx,
+            retX,
+            retY,
+            retW,
+            retH,
+            10 * s,
+            isPaused ? 'rgba(251, 191, 36, 0.75)' : 'rgba(56, 189, 248, 0.9)',
+            2.2 * s
+          );
+
+          // Top camera controls row
+          var statusText = isPaused ? 'Paused' : 'Scan Code-128 Price';
+          var statusBg = isPaused ? 'rgba(217, 119, 6, 0.9)' : 'rgba(15, 23, 42, 0.78)';
+          drawBadge(ctx, statusText, px + 12 * s, yCursor + 12 * s, 10 * s, 26 * s, statusBg, '#ffffff', 11.5 * s);
+
+          var closeSize = 30 * s;
+          var closeX = px + pw - 12 * s - closeSize;
+          var closeY = yCursor + 10 * s;
+          fillRoundRect(ctx, closeX, closeY, closeSize, closeSize, closeSize / 2, 'rgba(15, 23, 42, 0.84)');
+          strokeRoundRect(ctx, closeX, closeY, closeSize, closeSize, closeSize / 2, 'rgba(255, 255, 255, 0.35)', 1.2 * s);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '700 ' + (14 * s) + 'px ' + FONT;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('✕', closeX + closeSize / 2, closeY + closeSize / 2 + 1);
+
+          var flashText = variant === 'scan' ? 'Flash On' : 'Flash';
+          var flashBg = variant === 'scan' ? '#f59e0b' : 'rgba(15, 23, 42, 0.8)';
+          var flashFg = variant === 'scan' ? '#111827' : '#f8fafc';
+          var flashBorder = variant === 'scan' ? '#fbbf24' : 'rgba(255, 255, 255, 0.25)';
+          ctx.font = '700 ' + (11.5 * s) + 'px ' + FONT;
+          var flashW = ctx.measureText(flashText).width + 22 * s;
+          drawBadge(
+            ctx,
+            flashText,
+            closeX - 8 * s - flashW,
+            yCursor + 11 * s,
+            11 * s,
+            28 * s,
+            flashBg,
+            flashFg,
+            11.5 * s,
+            flashBorder
+          );
+
+          yCursor += camH;
+        }
+
+        // White Bill Section background
+        var footerH = 68 * s;
+        var billH = py + ph - yCursor - footerH;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(px, yCursor, pw, billH);
+
+        // Toolbar
+        var barH = 48 * s;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(px, yCursor, pw, barH);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillRect(px, yCursor + barH - 1, pw, 1);
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '700 ' + (16 * s) + 'px ' + FONT;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('Current Bill', px + 14 * s, yCursor + barH / 2);
+
+        var countText = variant === 'fullscreen' ? '6 prices' : (variant === 'swipe' ? '3 prices' : '4 prices');
+        drawBadge(ctx, countText, px + 108 * s, yCursor + 13 * s, 8 * s, 22 * s, '#eff6ff', '#1d4ed8', 11.5 * s);
+
+        // Manual button (+ Open Camera when camera is closed)
+        ctx.font = '600 ' + (12 * s) + 'px ' + FONT;
+        var manualText = '+ Add Manual';
+        var manualW = ctx.measureText(manualText).width + 20 * s;
+        var manualX = px + pw - 14 * s - manualW;
+        fillRoundRect(ctx, manualX, yCursor + 10 * s, manualW, 28 * s, 7 * s, '#f1f5f9');
+        strokeRoundRect(ctx, manualX, yCursor + 10 * s, manualW, 28 * s, 7 * s, '#cbd5e1', 1);
+        ctx.fillStyle = '#1e293b';
+        ctx.textAlign = 'center';
+        ctx.fillText(manualText, manualX + manualW / 2, yCursor + 24 * s);
+
+        if (!cameraOpen) {
+          var openCamText = 'Open Camera';
+          var openCamW = ctx.measureText(openCamText).width + 20 * s;
+          var openCamX = manualX - 8 * s - openCamW;
+          fillRoundRect(ctx, openCamX, yCursor + 10 * s, openCamW, 28 * s, 7 * s, '#2563eb');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(openCamText, openCamX + openCamW / 2, yCursor + 24 * s);
+        }
+
+        yCursor += barH;
+
+        // Table Header
+        var hdrH = 34 * s;
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(px, yCursor, pw, hdrH);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillRect(px, yCursor + hdrH - 1, pw, 1);
+
+        ctx.fillStyle = '#64748b';
+        ctx.font = '700 ' + (11.5 * s) + 'px ' + FONT;
+        ctx.textBaseline = 'middle';
+        ctx.textAlign = 'left';
+        ctx.fillText('PRICE', px + 16 * s, yCursor + hdrH / 2);
+        ctx.textAlign = 'center';
+        ctx.fillText('QTY', px + pw * 0.5, yCursor + hdrH / 2);
+        ctx.textAlign = 'right';
+        ctx.fillText('AMOUNT', px + pw - 16 * s, yCursor + hdrH / 2);
+        yCursor += hdrH;
+
+        // Bill rows
+        var rows = variant === 'fullscreen'
+          ? [
+              { price: '₹450', qty: '2', amt: '₹900' },
+              { price: '₹1,250', qty: '1', amt: '₹1,250' },
+              { price: '₹320', qty: '3', amt: '₹960' },
+              { price: '₹80', qty: '5', amt: '₹400' },
+              { price: '₹2,100', qty: '1', amt: '₹2,100' },
+              { price: '₹150', qty: '4', amt: '₹600' }
+            ]
+          : variant === 'swipe'
+            ? [
+                { price: '₹450', qty: '2', amt: '₹900' },
+                { price: '₹1,250', qty: '1', amt: '₹1,250', swiped: true },
+                { price: '₹80', qty: '5', amt: '₹400' }
+              ]
+            : [
+                { price: '₹450', qty: '2', amt: '₹900' },
+                { price: '₹1,250', qty: '1', amt: '₹1,250' },
+                { price: '₹320', qty: '3', amt: '₹960' },
+                { price: '₹80', qty: '5', amt: '₹400' }
+              ];
+
+        var rowH = 54 * s;
+        for (var r = 0; r < rows.length; r++) {
+          var row = rows[r];
+          var ry = yCursor + r * rowH;
+
+          if (row.swiped) {
+            var actW = 148 * s;
+            var btnW = actW / 2;
+            ctx.fillStyle = '#2563eb';
+            ctx.fillRect(px + pw - actW, ry, btnW, rowH);
+            ctx.fillStyle = '#dc2626';
+            ctx.fillRect(px + pw - btnW, ry, btnW, rowH);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '700 ' + (13 * s) + 'px ' + FONT;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('Edit', px + pw - actW + btnW / 2, ry + rowH / 2);
+            ctx.fillText('Delete', px + pw - btnW / 2, ry + rowH / 2);
+          }
+
+          var shift = row.swiped ? -148 * s : 0;
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(px + shift, ry, pw, rowH);
+          ctx.fillStyle = '#f1f5f9';
+          ctx.fillRect(px, ry + rowH - 1, pw, 1);
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '600 ' + (15.5 * s) + 'px ' + FONT;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(row.price, px + 16 * s + shift, ry + rowH / 2);
+
+          fillRoundRect(ctx, px + pw * 0.5 - 20 * s + shift, ry + 13 * s, 40 * s, 28 * s, 6 * s, '#f1f5f9');
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '700 ' + (14.5 * s) + 'px ' + FONT;
+          ctx.textAlign = 'center';
+          ctx.fillText(row.qty, px + pw * 0.5 + shift, ry + rowH / 2 + 1);
+
+          ctx.font = '700 ' + (15.5 * s) + 'px ' + FONT;
+          ctx.textAlign = 'right';
+          ctx.fillText(row.amt, px + pw - 16 * s + shift, ry + rowH / 2);
+        }
+
+        // Undo Banner for swipe slide
+        if (variant === 'swipe') {
+          var ubH = 42 * s;
+          var ubY = py + ph - footerH - ubH - 10 * s;
+          fillRoundRect(ctx, px + 12 * s, ubY, pw - 24 * s, ubH, 8 * s, '#1e293b');
+          ctx.fillStyle = '#f8fafc';
+          ctx.font = '600 ' + (13 * s) + 'px ' + FONT;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('Removed ₹150 × 2', px + 26 * s, ubY + ubH / 2);
+          ctx.fillStyle = '#38bdf8';
+          ctx.font = '800 ' + (13 * s) + 'px ' + FONT;
+          ctx.textAlign = 'right';
+          ctx.fillText('UNDO', px + pw - 26 * s, ubY + ubH / 2);
+        }
+
+        // Offline hint pill at bottom of fullscreen bill
+        if (variant === 'fullscreen') {
+          var infoH = 42 * s;
+          var infoY = py + ph - footerH - infoH - 14 * s;
+          fillRoundRect(ctx, px + 16 * s, infoY, pw - 32 * s, infoH, 10 * s, '#f0fdf4');
+          strokeRoundRect(ctx, px + 16 * s, infoY, pw - 32 * s, infoH, 10 * s, '#bbf7d0', 1);
+          ctx.fillStyle = '#15803d';
+          ctx.font = '700 ' + (12 * s) + 'px ' + FONT;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('Saved locally offline • Survives app restart', px + pw / 2, infoY + infoH / 2);
+        }
+
+        // Bill Footer
+        var fy = py + ph - footerH;
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(px, fy, pw, footerH);
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(px, fy, pw, 1);
+
+        var totQty = variant === 'fullscreen' ? '16' : (variant === 'swipe' ? '8' : '11');
+        var totAmt = variant === 'fullscreen' ? '₹6,210' : (variant === 'swipe' ? '₹2,550' : '₹3,510');
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 ' + (10.5 * s) + 'px ' + FONT;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('TOTAL QTY', px + 16 * s, fy + 22 * s);
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 ' + (18 * s) + 'px ' + FONT;
+        ctx.fillText(totQty, px + 16 * s, fy + 44 * s);
+
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(px + 92 * s, fy + 18 * s, 1.5 * s, 32 * s);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 ' + (10.5 * s) + 'px ' + FONT;
+        ctx.fillText('GRAND TOTAL', px + 108 * s, fy + 22 * s);
+        ctx.fillStyle = '#4ade80';
+        ctx.font = '800 ' + (19.5 * s) + 'px ' + FONT;
+        ctx.fillText(totAmt, px + 108 * s, fy + 44 * s);
+
+        var nbW = 88 * s;
+        var nbH = 38 * s;
+        fillRoundRect(ctx, px + pw - 16 * s - nbW, fy + (footerH - nbH) / 2, nbW, nbH, 8 * s, '#dc2626');
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 ' + (13.5 * s) + 'px ' + FONT;
+        ctx.textAlign = 'center';
+        ctx.fillText('New Bill', px + pw - 16 * s - nbW / 2, fy + footerH / 2 + 1);
+
+        // Quantity Modal Overlay for Slide 2
+        if (variant === 'modal') {
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.62)';
+          ctx.fillRect(px, py, pw, ph);
+
+          var cw = pw - 42 * s;
+          var ch = 266 * s;
+          var cx = px + 21 * s;
+          var cy = py + (ph - ch) / 2;
+
+          ctx.save();
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
+          ctx.shadowBlur = 24 * s;
+          fillRoundRect(ctx, cx, cy, cw, ch, 14 * s, '#ffffff');
+          ctx.restore();
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '800 ' + (20 * s) + 'px ' + FONT;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('Price ₹450', cx + cw / 2, cy + 34 * s);
+
+          fillRoundRect(ctx, cx + 20 * s, cy + 54 * s, cw - 40 * s, 28 * s, 8 * s, '#eff6ff');
+          ctx.fillStyle = '#1d4ed8';
+          ctx.font = '600 ' + (11.5 * s) + 'px ' + FONT;
+          ctx.fillText('Already in bill: 1 (confirm sets total qty)', cx + cw / 2, cy + 68 * s);
+
+          ctx.fillStyle = '#475569';
+          ctx.font = '700 ' + (12.5 * s) + 'px ' + FONT;
+          ctx.textAlign = 'left';
+          ctx.fillText('Quantity', cx + 20 * s, cy + 102 * s);
+
+          var stepY = cy + 116 * s;
+          var stepSize = 50 * s;
+          fillRoundRect(ctx, cx + 20 * s, stepY, stepSize, stepSize, 10 * s, '#f1f5f9');
+          strokeRoundRect(ctx, cx + 20 * s, stepY, stepSize, stepSize, 10 * s, '#cbd5e1', 1.2 * s);
+          fillRoundRect(ctx, cx + cw - 20 * s - stepSize, stepY, stepSize, stepSize, 10 * s, '#f1f5f9');
+          strokeRoundRect(ctx, cx + cw - 20 * s - stepSize, stepY, stepSize, stepSize, 10 * s, '#cbd5e1', 1.2 * s);
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '700 ' + (24 * s) + 'px ' + FONT;
+          ctx.textAlign = 'center';
+          ctx.fillText('−', cx + 20 * s + stepSize / 2, stepY + stepSize / 2);
+          ctx.fillText('+', cx + cw - 20 * s - stepSize / 2, stepY + stepSize / 2);
+
+          var qx = cx + 20 * s + stepSize + 10 * s;
+          var qw = cw - 40 * s - stepSize * 2 - 20 * s;
+          fillRoundRect(ctx, qx, stepY, qw, stepSize, 10 * s, '#ffffff');
+          strokeRoundRect(ctx, qx, stepY, qw, stepSize, 10 * s, '#2563eb', 2 * s);
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '800 ' + (22 * s) + 'px ' + FONT;
+          ctx.fillText('2', qx + qw / 2, stepY + stepSize / 2 + 1);
+
+          ctx.fillStyle = '#334155';
+          ctx.font = '600 ' + (13.5 * s) + 'px ' + FONT;
+          ctx.fillText('Line Total: ₹900', cx + cw / 2, cy + 188 * s);
+
+          var by = cy + 206 * s;
+          var bh = 42 * s;
+          var canW = (cw - 50 * s) * 0.42;
+          var updW = (cw - 50 * s) * 0.58;
+          fillRoundRect(ctx, cx + 20 * s, by, canW, bh, 10 * s, '#f1f5f9');
+          ctx.fillStyle = '#475569';
+          ctx.font = '700 ' + (14.5 * s) + 'px ' + FONT;
+          ctx.fillText('Cancel', cx + 20 * s + canW / 2, by + bh / 2);
+
+          fillRoundRect(ctx, cx + 30 * s + canW, by, updW, bh, 10 * s, '#2563eb');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText('Update Qty', cx + 30 * s + canW + updW / 2, by + bh / 2);
+        }
+
+        ctx.restore();
+      }
+
+      function drawFeatureGraphic() {
+        var c = document.getElementById('featureCanvas');
+        var ctx = c.getContext('2d');
+        var W = 1024, H = 500;
+
+        var bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, '#0f172a');
+        bg.addColorStop(0.55, '#172554');
+        bg.addColorStop(1, '#0f172a');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Soft decorative blue glow behind phone
+        var glow = ctx.createRadialGradient(780, 260, 30, 780, 260, 340);
+        glow.addColorStop(0, 'rgba(37, 99, 235, 0.35)');
+        glow.addColorStop(1, 'rgba(15, 23, 42, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, W, H);
+
+        // Left side brand + headline
+        drawBadge(ctx, 'OurShop • Android', 56, 62, 16, 36, 'rgba(37, 99, 235, 0.25)', '#93c5fd', 16, 'rgba(147, 197, 253, 0.4)');
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 44px ' + FONT;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText('Scan Price Stickers.', 56, 126);
+        ctx.fillText('Build Bills in Seconds.', 56, 180);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '500 20px ' + FONT;
+        ctx.fillText('Fast Code-128 price barcode scanning, smart quantity', 56, 254);
+        ctx.fillText('updates, swipe editing, and offline ₹ bill totals.', 56, 284);
+
+        // 3 bottom chips
+        var chipY = 352;
+        var w1 = drawBadge(ctx, 'Code-128 Scanner', 56, chipY, 14, 38, '#1e293b', '#38bdf8', 15, '#334155');
+        var w2 = drawBadge(ctx, 'Offline & Ad-Free', 56 + w1 + 12, chipY, 14, 38, '#1e293b', '#4ade80', 15, '#334155');
+        drawBadge(ctx, 'Auto Draft Save', 56, chipY + 50, 14, 38, '#1e293b', '#e2e8f0', 15, '#334155');
+
+        // Phone bezel on the right side (symmetrical 56px right margin)
+        var fw = 304, fh = 600;
+        var fx = 664, fy = 42;
+        ctx.save();
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+        ctx.shadowBlur = 32;
+        ctx.shadowOffsetY = 14;
+        fillRoundRect(ctx, fx, fy, fw, fh, 34, '#020617');
+        ctx.restore();
+        strokeRoundRect(ctx, fx, fy, fw, fh, 34, '#334155', 3);
+
+        drawAppUI(ctx, fx + 10, fy + 10, fw - 20, fh - 20, 'scan');
+      }
+
+      function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
+        var words = text.split(' ');
+        var line = '';
+        var curY = y;
+        for (var i = 0; i < words.length; i++) {
+          var test = line ? line + ' ' + words[i] : words[i];
+          if (ctx.measureText(test).width > maxWidth && line) {
+            ctx.fillText(line, x, curY);
+            line = words[i];
+            curY += lineHeight;
+          } else {
+            line = test;
+          }
+        }
+        if (line) {
+          ctx.fillText(line, x, curY);
+        }
+      }
+
+      function drawPhoneSlide(canvasId, headline, subline, variant) {
+        var c = document.getElementById(canvasId);
+        var ctx = c.getContext('2d');
+        var W = 1080, H = 1920;
+
+        // Clean background gradient matching brand slate/blue
+        var bg = ctx.createLinearGradient(0, 0, 0, H);
+        bg.addColorStop(0, '#0f172a');
+        bg.addColorStop(0.38, '#1e3a8a');
+        bg.addColorStop(1, '#0f172a');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Top marketing copy
+        drawBadge(ctx, 'OURSHOP', 84, 88, 18, 44, 'rgba(37, 99, 235, 0.35)', '#93c5fd', 20, 'rgba(147, 197, 253, 0.4)');
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 66px ' + FONT;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText(headline, 84, 158);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '500 32px ' + FONT;
+        drawWrappedText(ctx, subline, 84, 248, W - 168, 44);
+
+        // Sleek phone shell filling lower portion cleanly
+        var fw = 860;
+        var fh = 1510;
+        var fx = (W - fw) / 2;
+        var fy = 392;
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
+        ctx.shadowBlur = 44;
+        ctx.shadowOffsetY = 18;
+        fillRoundRect(ctx, fx, fy, fw, fh, 54, '#020617');
+        ctx.restore();
+        strokeRoundRect(ctx, fx, fy, fw, fh, 54, '#334155', 5);
+
+        drawAppUI(ctx, fx + 22, fy + 22, fw - 44, fh - 44, variant);
+      }
+
+      function downloadCanvas(canvasId, filename) {
+        var canvas = document.getElementById(canvasId);
+        if (!canvas) return;
+        var link = document.createElement('a');
+        link.download = filename;
+        link.href = canvas.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
+      function renderAll() {
+        drawFeatureGraphic();
+        drawAppIcon();
+        drawPhoneSlide(
+          'phone1Canvas',
+          'Scan Price Barcodes',
+          'Fast offline Code-128 scanning with Flash & live bill totals',
+          'scan'
+        );
+        drawPhoneSlide(
+          'phone2Canvas',
+          'Smart Quantity Popup',
+          'Set or update total qty with + / − buttons or keypad',
+          'modal'
+        );
+        drawPhoneSlide(
+          'phone3Canvas',
+          'Swipe Edit & Undo',
+          'Swipe left on any row to Edit or Delete with 4s UNDO',
+          'swipe'
+        );
+        drawPhoneSlide(
+          'phone4Canvas',
+          'Full-Screen Draft Bill',
+          'Close camera anytime — active bills stay saved on-device',
+          'fullscreen'
+        );
+      }
+
+      renderAll();
+
+      // Wire per-asset Download & Full View controls
+      document.querySelectorAll('[data-download]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          downloadCanvas(btn.getAttribute('data-download'), btn.getAttribute('data-filename'));
+        });
+      });
+
+      var lightbox = document.getElementById('lightbox');
+      var lightboxImg = document.getElementById('lightboxImg');
+      document.querySelectorAll('[data-preview]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var c = document.getElementById(btn.getAttribute('data-preview'));
+          if (!c) return;
+          lightboxImg.src = c.toDataURL('image/png');
+          lightbox.classList.remove('raw-scale');
+          lightbox.classList.add('open');
+        });
+      });
+
+      document.getElementById('lightboxCloseBtn').addEventListener('click', function () {
+        lightbox.classList.remove('open');
+      });
+
+      document.getElementById('lightboxRawBtn').addEventListener('click', function () {
+        lightbox.classList.toggle('raw-scale');
+      });
+
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) {
+          lightbox.classList.remove('open');
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+          lightbox.classList.remove('open');
+        }
+      });
+
+      document.getElementById('toggleScaleBtn').addEventListener('click', function () {
+        var root = document.getElementById('studioRoot');
+        var isFit = root.classList.contains('fit-mode');
+        root.classList.toggle('fit-mode', !isFit);
+        root.classList.toggle('actual-mode', isFit);
+        this.textContent = isFit ? 'Switch to Fit Screen' : 'Switch to Actual Size (1:1)';
+      });
+
+      document.getElementById('downloadAllBtn').addEventListener('click', function () {
+        var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-download]'));
+        buttons.forEach(function (btn, idx) {
+          setTimeout(function () {
+            downloadCanvas(btn.getAttribute('data-download'), btn.getAttribute('data-filename'));
+          }, idx * 250);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

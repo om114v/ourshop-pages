@@ -8,6 +8,7 @@ Static website hosting the official overview, Privacy Policy, Terms of Use, and 
 - `privacy-policy.html` — Privacy Policy for Google Play Console
 - `terms.html` — Terms of Use and merchant verification disclaimer
 - `support.html` — Support email, FAQ, and local data deletion guide
+- `assets.html` — Unlisted Play Store Asset Studio (`1024×500` Feature Graphic, `512×512` App Icon, `1080×1920` Phone UI slides)
 - `404.html` — Fallback error page
 - `styles.css` — Responsive shared stylesheet (no external CDNs)
 - `.nojekyll` — Disables Jekyll processing on GitHub Pages
@@ -35,6 +36,7 @@ git -C D:\projects\Akshar\OurShop_pages push -u origin main
    - Privacy Policy: `https://om114v.github.io/ourshop-pages/privacy-policy.html`
    - Terms of Use: `https://om114v.github.io/ourshop-pages/terms.html`
    - Support: `https://om114v.github.io/ourshop-pages/support.html`
+   - Store Assets Studio (unlisted): `https://om114v.github.io/ourshop-pages/assets.html`
 
 ---
 
